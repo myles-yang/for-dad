@@ -26,9 +26,15 @@ body{color:var(--star);font-family:var(--serif);min-height:100vh;display:flex;fl
 h1{font-family:var(--display);font-weight:400;font-size:4.2rem;line-height:1.05;text-align:center;margin:1.1rem 0 1rem;text-wrap:balance}
 .lede{font-size:1.75rem;line-height:1.4;text-align:center;color:var(--dim);max-width:34rem;text-wrap:pretty}
 #stage{width:100%;height:clamp(250px,50vh,540px);margin:2rem 0 1.4rem;display:block;touch-action:pan-y}
-.tabs{display:flex;gap:.6rem;width:100%;max-width:40rem}
-.tabs button{flex:1;font:700 1.15rem/1 var(--type);letter-spacing:.12em;text-transform:uppercase;color:var(--star);background:transparent;border:1px solid rgba(243,238,223,.35);border-radius:999px;padding:1.15rem .2rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tabs button[aria-pressed="true"]{background:var(--star);color:var(--bg);border-color:var(--star)}
+.zoom{width:100%;max-width:42rem}
+#zoom{width:100%;-webkit-appearance:none;appearance:none;height:3.4rem;background:transparent;cursor:pointer;touch-action:pan-y}
+#zoom::-webkit-slider-runnable-track{height:2px;background:rgba(243,238,223,.35)}
+#zoom::-moz-range-track{height:2px;background:rgba(243,238,223,.35)}
+#zoom::-webkit-slider-thumb{-webkit-appearance:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--gold);margin-top:-1.25rem;box-shadow:0 0 1.2rem rgba(255,217,138,.6)}
+#zoom::-moz-range-thumb{width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:var(--gold)}
+.ticks{display:flex;justify-content:space-between;margin:0 -1.2rem}
+.ticks button{flex:1;font:700 1.05rem/1 var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:none;border:0;padding:.8rem 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ticks button.on{color:var(--star)}
 .view{margin-top:2.4rem;text-align:center;max-width:36rem;min-height:21rem;transition:opacity .35s}
 .view .mono{color:var(--gold)}
 .view h2{font-family:var(--display);font-weight:400;font-size:3.6rem;line-height:1.1;margin:.8rem 0 1rem;text-wrap:balance}
@@ -42,15 +48,16 @@ h1{font-family:var(--display);font-weight:400;font-size:4.2rem;line-height:1.05;
 <div class="wrap">
   <p class="mono kick">For Dad · 1956 to 2026</p>
   <h1>Your path through the universe</h1>
-  <p class="lede">Add up every motion: the Earth’s spin, its orbit, the pull of the Moon, the Sun’s circling of the galaxy and the galaxy’s own drift. Measured against the cosmic background, they make one path.</p>
+  <p class="lede">Every motion of seventy years added into one path: the spin, the orbit, the Moon, and the journeys of the Sun and the galaxy. Drag to zoom from minutes to a lifetime.</p>
   <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="tabs" role="group" aria-label="Zoom">
-    <button aria-pressed="true" data-v="0">70 years</button><button aria-pressed="false" data-v="1">2 years</button><button aria-pressed="false" data-v="2">4 weeks</button>
+  <div class="zoom">
+    <input type="range" id="zoom" min="0" max="4" step="0.001" value="0" aria-label="Zoom, from minutes to a lifetime">
+    <div class="ticks"><button data-v="0">Minutes</button><button data-v="1">Days</button><button data-v="2">Months</button><button data-v="3">Years</button><button data-v="4">Lifetime</button></div>
   </div>
   <div class="view" id="view" aria-live="polite"><p class="mono" id="vk"></p><h2 id="vh"></h2><p id="vb"></p></div>
   <div class="foot">
     <p>Why the cosmic background? This faint glow left over from the Big Bang fills all of space evenly, so it is the closest thing physics has to a fixed backdrop. It is still a choice: measured against the Sun, the same seventy years come to about 41 billion miles, and against the galaxy’s center a little over 300 billion, as in the card.</p>
-    <p>What makes up the 508 billion: nearly all of it is the Sun’s run. The orbit adds under a billion, the spin about 130,000 miles, and the Moon about 2,000. To make the smaller motions visible, the sideways part of the path is drawn larger than true in the closer views, by the amount marked on each.</p>
+    <p>What makes up the 508 billion: nearly all of it is the Sun’s run. The orbit adds under a billion, the spin about 130,000 miles, and the Moon about 2,000. The minutes and lifetime views are drawn true to scale. In the others the sideways swings are too small to see against the forward motion, so they are stretched sideways by the amount marked, around the line they swing about.</p>
     <p>Figures: NASA for Earth’s spin and orbit and the Moon; the Planck satellite for the Sun’s motion against the cosmic background (about 830,000 mph). The point on Earth is the middle of the United States, at 39.8° north.</p>
   </div>
   <a class="back" href="../">Back to the card</a>
@@ -59,9 +66,11 @@ h1{font-family:var(--display);font-weight:400;font-size:4.2rem;line-height:1.05;
 (function(){
 "use strict";
 const V=[
- ["Seventy years","About 508 billion miles","From this far out the path is a straight line. The Milky Way is drifting at well over a million miles an hour against the background, and the Sun\u2019s circling inside it runs partly the other way, so together they carry you about 830,000\u00a0mph, roughly toward Leo."],
- ["Zoom in: two years","A wave, from the orbit","Up close, the line is a wave. Once a year, Earth\u2019s trip around the Sun swings you about 93 million miles to either side of the Sun\u2019s track."],
- ["Zoom in: four weeks","A sway, and a ripple","Closer still, with the orbit\u2019s curve straightened out: Earth and the Moon circle a balance point between them once a month, which sways you about 2,900 miles each way, and the spin adds a ripple of about 3,000 miles each way, once a day."]];
+ ["Minutes \u00b7 true scale","About 14,000 miles a minute","Against the cosmic background, the Earth carries you about 830,000\u00a0mph: nearly two Earth-widths every minute. This view is true to scale and runs in real time."],
+ ["Days \u00b7 sideways stretched 2,000\u00d7","One turn a day","The spin takes you once around the Earth\u2019s axis each day, about 19,000 miles at the middle of the United States. In the same day the Earth moves about 20 million miles, some 2,500 times its own width, so drawn true your corkscrew would look perfectly straight."],
+ ["Months \u00b7 sideways stretched 25,000\u00d7","A monthly sway","The Earth and the Moon circle a shared balance point once a month. It lies about 2,900 miles from the Earth\u2019s center, inside the Earth itself, so the Earth sways around it and carries you along, daily ripples and all."],
+ ["Years \u00b7 sideways stretched 12\u00d7","A yearly wave","The orbit swings the Earth about 93 million miles to either side of the Sun\u2019s track. At this scale you and the Earth are the same line."],
+ ["A lifetime \u00b7 true scale","About 508 billion miles","From far enough out, every wiggle disappears into one straight line, roughly toward Leo. The Milky Way drifts at well over a million miles an hour against the background, and the Sun\u2019s circling inside it runs partly the other way, so together they carry you about 830,000\u00a0mph."]];
 const $=id=>document.getElementById(id),cv=$('stage'),g=cv.getContext('2d');
 const GOLD='#FFD98A',STAR='#F3EEDF',TAU=Math.PI*2,RAD=Math.PI/180,FT='"Courier Prime","Courier New",monospace';
 let W=0,H=0,D=1,cur=0,prev=0,fadeT=1,t0=performance.now()/1000,last=t0;
@@ -76,52 +85,85 @@ function glow(x,y,r,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorSto
 function dot(x,y,r,a){g.globalAlpha=a*0.55;g.fillStyle='#060914';g.beginPath();g.arc(x,y,r*1.45,0,TAU);g.fill();g.globalAlpha=a;g.fillStyle=GOLD;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.fillStyle='#FFF6DC';g.beginPath();g.arc(x,y,r*0.42,0,TAU);g.fill();g.globalAlpha=1}
 const US=39.8*RAD,USLON=-98.6*RAD,FS=()=>Math.max(9.5,Math.min(13,W*0.03));
 
-/* One path, measured against the cosmic background. Along: the way of travel. Sideways: in the plane of the orbit, square to it. */
-const AU=92955807,C=[-0.97076,0.14217,-0.19341],SD=[-0.14491,-0.98945,0],VMD=369.82*0.621371*86400,YR=365.25636,EPS=23.44*RAD,TH0=84.6*RAD;
-const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-function orbitAt(d){const th=TH0+TAU*d/YR;return[AU*Math.cos(th),AU*Math.sin(th),0]}
-function smallAt(d){/* the Moon's sway plus the United States' place on the spinning Earth */
-  const m=TAU*d/27.3217,w=TAU*d/0.99727,rr=3963*Math.cos(US),zz=3963*Math.sin(US),y=rr*Math.sin(w);
-  return[2902*Math.cos(m)+rr*Math.cos(w),2902*Math.sin(m)+y*Math.cos(EPS)+zz*Math.sin(EPS),-y*Math.sin(EPS)+zz*Math.cos(EPS)]}
-const ZOOM=[{days:70*365.25,X:1,ticks:'years'},{days:2*YR,X:15,lab:'SIDEWAYS DRAWN 15× LARGER'},{days:28,X:25000,lab:'SIDEWAYS DRAWN 25,000× LARGER'}];
-function scene(t,a,z){
-  const Z=ZOOM[z],x0=W*0.06,x1=W*0.86,cy=H*0.5,fs=FS(),tilt=-8*RAD,ct=Math.cos(tilt),st=Math.sin(tilt);
-  const span=Z.days,sc=(x1-x0)/(span*VMD),drift=(t%40)/40*(z===0?0:span*0.25);
-  const P=(d)=>{let al=d*VMD,sd=0;if(z<2){const o=orbitAt(d);al+=dot3(o,C);if(z===1)sd=dot3(o,SD)}else{const q=smallAt(d);sd=dot3(q,SD)}
-    const x=al*sc,y=sd*sc*Z.X;return[x,y]};
-  const end=z===0?span:span+drift,beg=end-span,b0=P(beg);
-  const S=(d)=>{const p=P(d),x=p[0]-b0[0],y=p[1];return[x0+x*ct-y*st,cy-(x*st+y*ct)]};
-  g.globalAlpha=a;
-  /* the straight run, for reference */
-  const r0=S(beg),r1=S(end);g.globalAlpha=a*0.5;g.strokeStyle=GOLD;g.setLineDash([4,6]);g.lineWidth=1;g.beginPath();
-  if(z===1){const q0=[x0,cy],q1=[x0+(x1-x0)*ct,cy-(x1-x0)*st];g.moveTo(q0[0]-20*ct,q0[1]+20*st);g.lineTo(q1[0]+W*0.1,q1[1]-W*0.1*st)}
-  else{g.moveTo(r0[0],r0[1]);g.lineTo(r0[0],r0[1])}g.stroke();g.setLineDash([]);
-  /* the path, brightening toward now */
-  const N=z===2?700:400;let p0=S(beg);
-  for(let i=1;i<=N;i++){const p1=S(beg+span*i/N);g.globalAlpha=a*(0.25+0.75*i/N);g.strokeStyle='#FFE3A3';g.lineWidth=2;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke();p0=p1}
-  const e=S(end);dot(e[0],e[1],4.5,a);
-  if(z===0){
-    for(let yv=1960;yv<=2020;yv+=10){const q=S((yv-1956.96)*365.25);g.globalAlpha=a*0.6;g.fillStyle=STAR;g.fillRect(q[0]-0.5,q[1]-5,1,10);
-      label(String(yv),q[0],q[1]+fs*1.5,STAR,a*0.55,fs*0.78)}
-    label('1956',r0[0]+fs*0.4,r0[1]-fs*1.4,STAR,a*0.9,fs*0.85,'left');label('2026',e[0],e[1]-fs*1.6,GOLD,a,fs*0.85);
-  }
-  if(z===1)label('THE SUN’S TRACK',x0+(x1-x0)*0.5*ct,cy-(x1-x0)*0.5*st+fs*1.6,GOLD,a*0.85,fs*0.8);
-  label('TOWARD LEO →',W-6,cy-(W-6-x0)*st/ct-fs*(z===0?3.6:z===1?4.4:5.4),STAR,a*0.9,fs*0.88,'right');
-  if(Z.lab)label(Z.lab,W/2,H-fs,STAR,a*0.6,fs*0.8);
+/* One path, measured against the cosmic background. Along: the way of travel. Sideways: two directions square to it. */
+const AU=92955807,C=[-0.97076,0.14217,-0.19341],E1=[-0.14491,-0.98945,0],EPS=23.44*RAD,TH0=84.6*RAD,YR=365.25636;
+const E2=[C[1]*E1[2]-C[2]*E1[1],C[2]*E1[0]-C[0]*E1[2],C[0]*E1[1]-C[1]*E1[0]];
+const MPH=827265,MPD=MPH*24,BLUE='#7DB8FF',dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const orbitAt=d=>{const th=TH0+TAU*d/YR;return[AU*Math.cos(th),AU*Math.sin(th),0]};
+const moonAt=d=>{const m=TAU*d/27.3217;return[2902*Math.cos(m),2902*Math.sin(m),0]};
+const spinAt=d=>{const w=TAU*d/0.99727,rr=3963*Math.cos(US),zz=3963*Math.sin(US),y=rr*Math.sin(w);return[rr*Math.cos(w),y*Math.cos(EPS)+zz*Math.sin(EPS),-y*Math.sin(EPS)+zz*Math.cos(EPS)]};
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+function legend(txt,x,y,col,a,fs,al){label(txt,x,y,col,a,fs,al||'left')}
+function strokePath(pts,col,w,a,dash){g.strokeStyle=col;g.lineWidth=w;if(dash)g.setLineDash(dash);
+  for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];g.globalAlpha=a*p[3];g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}g.setLineDash([]);g.globalAlpha=1}
+
+/* minutes: the Earth itself, true to scale, with you on it, and the two trails left behind; the marks behind move at the real speed */
+function minutes(t,a){
+  const fs=FS(),win=1.6,sc=W*0.86/(win*MPH/60),R=3963*sc,cx=W*0.7,cy=H*0.46,el=16*RAD,ce=Math.cos(el),se=Math.sin(el),spin=(68.6+t*0.0042)*RAD;
+  const P=(la,lo)=>{const x=Math.cos(la)*Math.sin(lo+spin),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo+spin);return[cx+R*x,cy-R*(y*ce-z*se),y*se+z*ce]};
+  const u=P(US,USLON);
+  g.globalAlpha=a*0.9;g.strokeStyle=BLUE;g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(0,cy);g.stroke();
+  const step=1000*sc,off=((t*MPH/3600)%1000)*sc;g.fillStyle=BLUE;
+  for(let x=cx-off;x>0;x-=step){g.globalAlpha=a*0.6;g.fillRect(x-0.5,cy-4,1,8)}
+  g.globalAlpha=a;g.strokeStyle=GOLD;g.lineWidth=2.2;g.beginPath();g.moveTo(u[0],u[1]);g.lineTo(0,u[1]);g.stroke();
+  let q=g.createRadialGradient(cx-R*0.35,cy-R*0.4,R*0.1,cx,cy,R);q.addColorStop(0,'#2d5fa8');q.addColorStop(0.65,'#14305f');q.addColorStop(1,'#08142c');
+  g.globalAlpha=a;g.fillStyle=q;g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();g.strokeStyle='rgba(140,190,255,.4)';g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,R+1,0,TAU);g.stroke();
+  g.strokeStyle='rgba(243,238,223,.16)';g.lineWidth=1;
+  const line=f=>{g.beginPath();let pen=false;for(let i=0;i<=72;i++){const p=f(i/72);if(p[2]<0){pen=false;continue}pen?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);pen=true}g.stroke()};
+  for(const la of [-60,-30,0,30,60])line(v=>P(la*RAD,v*TAU));for(let k=0;k<12;k++)line(v=>P((v-0.5)*Math.PI,k*TAU/12));
+  dot(u[0],u[1],4.2,a);
+  legend('YOU',u[0]+9,u[1]-12,GOLD,a,fs);legend('THE EARTH',cx-R*0.5,cy+R+fs*1.6,BLUE,a,fs,'center');
+  legend('YOUR TRAIL',W*0.04,u[1]-fs*1.1,GOLD,a*0.85,fs*0.85);legend("EARTH'S CENTER",W*0.04,cy+fs*1.3,BLUE,a*0.85,fs*0.85);
+  const mi=Math.floor(t*MPH/3600).toLocaleString('en-US');
+  label('MILES SINCE YOU OPENED THIS PAGE',W/2,H-fs*2.6,STAR,a*0.6,fs*0.78);label(mi,W/2,H-fs*1.1,GOLD,a,fs*1.15);
 }
-const SCN=[(t,a)=>scene(t,a,0),(t,a)=>scene(t,a,1),(t,a)=>scene(t,a,2)];
+
+/* days, months and years: one motion at a time, drawn around the line it swings about, which is drawn straight */
+const ST=[null,
+ {days:2,k:2000,psi:0.45,swing:0.5,ref:"EARTH'S CENTER",refCol:BLUE,refDash:null,you:d=>spinAt(d),earth:null},
+ {days:28,k:25000,psi:0,swing:0.25,ref:'EARTH–MOON BALANCE POINT',refCol:STAR,refDash:[4,6],you:d=>add(moonAt(d),spinAt(d)),earth:d=>moonAt(d)},
+ {days:2*YR,k:12,psi:0,swing:0.25,ref:"THE SUN'S TRACK",refCol:STAR,refDash:[4,6],you:d=>orbitAt(d),earth:null,both:true}];
+function swing(t,a,z){
+  const S=ST[z],fs=FS(),x0=W*0.05,x1=W*0.8,cy=H*0.47,sc=(x1-x0)/(S.days*MPD),psi=S.psi+S.swing*Math.sin(t*0.3),cp=Math.cos(psi),sp=Math.sin(psi);
+  const end=(t/24)*S.days,N=z===2?900:z===1?600:400;
+  const pr=(f,d)=>{const q=f(d),a1=dot3(q,E1),a2=dot3(q,E2),y=(a1*cp+a2*sp)*sc*S.k,zz=-a1*sp+a2*cp;return[y,zz]};
+  const curve=f=>{const out=[];let zmax=1e-9;const raw=[];for(let i=0;i<=N;i++){const d=end-S.days+S.days*i/N,r=pr(f,d);raw.push(r);zmax=Math.max(zmax,Math.abs(r[1]))}
+    for(let i=0;i<=N;i++){const r=raw[i];out.push([x0+(x1-x0)*i/N,cy-r[0],0,(0.3+0.7*i/N)*(0.3+0.7*ss(-1,1,r[1]/zmax))])}return out};
+  strokePath([[x0,cy,0,0.5],[W,cy,0,0.5]],S.refCol,1.2,a*0.8,S.refDash);
+  legend(S.ref,x0,cy+fs*1.5,S.refCol,a*0.8,fs*0.82);
+  if(S.earth){const e=curve(S.earth);strokePath(e,BLUE,2,a);const l=e[e.length-1];dot(l[0],l[1],3.2,a);g.globalAlpha=1;legend("EARTH'S CENTER",W-6,l[1]+fs*1.5,BLUE,a,fs*0.85,'right')}
+  const y=curve(S.you);strokePath(y,GOLD,2,a);const l=y[y.length-1];dot(l[0],l[1],4.2,a);
+  legend(S.both?'YOU AND THE EARTH':'YOU',W-6,l[1]-fs*1.5,GOLD,a,fs*0.9,'right');
+  label('TOWARD LEO →',W-6,H*0.1,STAR,a*0.7,fs*0.85,'right');
+}
+
+/* a lifetime: the whole path, true to scale */
+function lifetime(t,a){
+  const fs=FS(),x0=W*0.06,x1=W*0.84,cy=H*0.5;
+  strokePath([[x0,cy,0,0.4],[x1,cy,0,1]],GOLD,2.2,a);dot(x1,cy,4.5,a);
+  for(let yv=1960;yv<=2020;yv+=10){const x=x0+(x1-x0)*(yv-1956.96)/70;g.globalAlpha=a*0.6;g.fillStyle=STAR;g.fillRect(x-0.5,cy-5,1,10);label(String(yv),x,cy+fs*1.6,STAR,a*0.55,fs*0.78)}
+  label('1956',x0,cy-fs*1.5,STAR,a*0.9,fs*0.85,'left');label('2026',x1,cy-fs*1.5,GOLD,a,fs*0.85);label('YOU',x1+10,cy+fs*0.1,GOLD,a,fs*0.9,'left');
+  label('TOWARD LEO →',W-6,H*0.1,STAR,a*0.7,fs*0.85,'right');
+}
+const SCN=[minutes,(t,a)=>swing(t,a,1),(t,a)=>swing(t,a,2),(t,a)=>swing(t,a,3),lifetime];
+let zv=0,zTarget=null,shown=-1;
 function frame(now){
-  now/=1000;const dt=Math.min(0.1,now-last);last=now;fadeT=Math.min(1,fadeT+dt/0.6);
+  now/=1000;const dt=Math.min(0.1,now-last);last=now;
+  if(zTarget!==null){zv+=(zTarget-zv)*Math.min(1,dt*7);if(Math.abs(zTarget-zv)<0.002){zv=zTarget;zTarget=null}$('zoom').value=zv}
   const t=now-t0;g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);stars(1);
-  try{if(fadeT<1)SCN[prev](t,1-ss(0,0.5,fadeT));SCN[cur](t,ss(0.35,1,fadeT))}catch(e){}
+  const i=Math.floor(zv),f=zv-i;
+  try{if(f<0.999)SCN[i](t,1-ss(0.15,0.6,f));if(f>0.001&&i<4)SCN[i+1](t,ss(0.4,0.85,f))}catch(e){}
+  const n=Math.round(zv);if(n!==shown)text(n);
   requestAnimationFrame(frame);
 }
-function show(i){if(i===cur)return;prev=cur;cur=i;fadeT=0;
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===i)));
-  const vw=$('view');vw.style.opacity=0;setTimeout(()=>{$('vk').textContent=V[i][0];$('vh').textContent=V[i][1];$('vb').textContent=V[i][2];vw.style.opacity=1},200)}
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));
-$('vk').textContent=V[0][0];$('vh').textContent=V[0][1];$('vb').textContent=V[0][2];
-window.addEventListener('resize',size);size();requestAnimationFrame(frame);
+function text(n){shown=n;document.querySelectorAll('.ticks button').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));
+  const vw=$('view');vw.style.opacity=0;clearTimeout(text.t);text.t=setTimeout(()=>{$('vk').textContent=V[n][0];$('vh').textContent=V[n][1];$('vb').textContent=V[n][2];vw.style.opacity=1},160)}
+function show(n){zTarget=clamp(n,0,4)}
+const zr=$('zoom');
+zr.addEventListener('input',()=>{zTarget=null;zv=+zr.value});
+zr.addEventListener('change',()=>show(Math.round(+zr.value)));
+document.querySelectorAll('.ticks button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.v)));
+window.addEventListener('resize',size);size();text(0);requestAnimationFrame(frame);
 window.__path={show:show};
 })();
 </script>
