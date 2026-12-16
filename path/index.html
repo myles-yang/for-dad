@@ -20,7 +20,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:clamp(9px,2.564vw,14.5px);-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);touch-action:manipulation;height:100%}
 body{color:var(--star);font-family:var(--serif);height:100%;overflow:hidden;overscroll-behavior:none}
-#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;max-width:64rem;margin:0 auto}
+#app{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;max-width:64rem;margin:0 auto}
 .top{width:100%;padding:3.4rem 2.2rem 0;text-align:center;height:19.2rem;flex:none;overflow:hidden;transition:opacity .35s}
 .kick{font:700 1.1rem/1 var(--type);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.9}
 .top h2{font-family:var(--display);font-weight:400;font-size:3.3rem;line-height:1.08;margin:.9rem 0 .8rem;text-wrap:balance}
@@ -36,10 +36,11 @@ body{color:var(--star);font-family:var(--serif);height:100%;overflow:hidden;over
 #zoom::-moz-range-track{height:3px;background:rgba(243,238,223,.4)}
 #zoom::-webkit-slider-thumb{-webkit-appearance:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gold);margin-top:-1.6rem;box-shadow:0 0 1.8rem rgba(255,217,138,.7)}
 #zoom::-moz-range-thumb{width:3.4rem;height:3.4rem;border:0;border-radius:50%;background:var(--gold)}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem}
-.lnk{font:700 1rem/1 var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);background:none;border:0;padding:.8rem 0;cursor:pointer;text-decoration:none}
+.row{display:flex;gap:.8rem;margin-top:.6rem}
+.pill{flex:1;display:block;text-align:center;font:700 1.02rem/1 var(--type);letter-spacing:.12em;text-transform:uppercase;color:var(--star);background:rgba(243,238,223,.05);border:1px solid rgba(243,238,223,.32);border-radius:999px;padding:1.15rem .4rem;cursor:pointer;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pill:active{background:rgba(255,217,138,.18)}
 #snd{position:fixed;top:.9rem;right:1rem;z-index:6;font:700 1rem/1 var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--star);opacity:.75;background:none;border:0;padding:.8rem;cursor:pointer}
-.layer{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 40%,#101a3a 0%,#070914 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2.6rem;transition:opacity .9s}
+.layer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;background:radial-gradient(ellipse at 50% 40%,#101a3a 0%,#070914 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2.6rem;transition:opacity .9s}
 .layer h1{font-family:var(--display);font-weight:400;font-size:4.8rem;line-height:1.05;margin:1.4rem 0 1.2rem;text-wrap:balance}
 .layer p{font-size:1.75rem;line-height:1.42;color:rgba(243,238,223,.82);max-width:32rem;text-wrap:pretty}
 .go{margin-top:3.4rem;font:700 1.25rem/1 var(--type);letter-spacing:.18em;text-transform:uppercase;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:1.6rem 3.4rem;cursor:pointer;box-shadow:0 0 2.6rem rgba(255,217,138,.45)}
@@ -58,24 +59,23 @@ body{color:var(--star);font-family:var(--serif);height:100%;overflow:hidden;over
   <div class="dock">
     <div class="ticks" id="ticks"></div>
     <input type="range" id="zoom" min="0" max="1000" step="1" value="0" aria-label="Zoom in, from seventy years to you">
-    <div class="row"><button class="lnk" id="infoB">About the numbers</button><button class="lnk" id="tourB">Play the tour</button><a class="lnk" href="../">Back to the card</a></div>
+    <div class="row"><button class="pill" id="infoB">The numbers</button><button class="pill" id="tourB">Replay tour</button><a class="pill" href="../">The card</a></div>
   </div>
 </div>
 <button id="snd" aria-pressed="true">Sound on</button>
 <div class="layer" id="intro">
   <p class="kick">For Dad · 1956 to 2026</p>
   <h1>Your path through the universe</h1>
-  <p>Everything that has moved you in seventy years, the spin, the orbit, the Moon, the Sun and the galaxy, added into one path, measured against the faint glow the Big Bang left behind.</p>
+  <p>Seventy years of motion, the Earth’s spin, its orbit, the Moon, the Sun and the galaxy, added up into a single path.</p>
   <button class="go" id="goB">Tap to begin</button>
   <p class="small">Best with sound</p>
 </div>
 <div class="layer" id="about"><div class="in">
   <h3>About the numbers</h3>
-  <p>The path is measured against the cosmic background, the faint glow left over from the Big Bang. It fills all of space evenly, so it is the closest thing physics has to a fixed backdrop. It is still a choice: measured against the Sun, the same seventy years come to about 41 billion miles, and against the galaxy’s center a little over 300 billion, as in the card.</p>
-  <p>Is any of this motion real? Speed always means speed relative to something. There is no universal state of rest, and measured from where you sit, you have not moved at all. The cosmic background is singled out not by the laws of physics but by what fills the universe: it is the one viewpoint from which that glow looks the same in every direction. Our motion against it is measurable, though: the glow is about a tenth of a percent warmer ahead of us than behind.</p>
-  <p>Every motion is added as a position in three dimensions, in its real direction: the Sun’s run toward Leo, the orbit, tilted about 11 degrees to that run, the Earth’s axis, tilted 23.4 degrees, and the Earth’s monthly sway with the Moon. The 508 billion miles is the length of the resulting curve, measured in steps of fifteen minutes. Nearly all of it is the Sun’s run; the orbit adds under a billion, the spin about 130,000 miles and the Moon about 2,000. Relativity changes it by less than one part in a million.</p>
-  <p>Everything is drawn at true proportions; nothing is stretched. To show the smaller loops, the camera looks almost straight along the path and draws it without perspective, as if through an endlessly long telephoto lens, so the loops sit side by side instead of shrinking into the distance. The scene is frozen at noon on December 16, 2026, with the Earth and Sun where they were then. The point on Earth is the middle of the United States, at 39.8° north. Music from the card.</p>
-  <p>Figures: NASA for Earth’s spin and orbit and the Moon; the Planck satellite for the Sun’s motion against the cosmic background (about 830,000 mph). The point on Earth is the middle of the United States, at 39.8° north.</p>
+  <p>Speed always means speed relative to something; there is no universal state of rest. This path is measured against the cosmic background, the faint glow left over from the Big Bang. It fills all of space evenly, which makes it the closest thing physics has to a fixed backdrop, and our motion against it can be measured directly: the glow is about a tenth of a percent warmer ahead of us than behind. Measured against the Sun instead, the same seventy years come to about 41 billion miles, and against the galaxy’s center a little over 300 billion, as in the card.</p>
+  <p>Every motion is added as a position in three dimensions, in its real direction: the Sun’s run toward Leo, the orbit, tilted about 11 degrees to that run, the Earth’s axis, tilted 23.4 degrees, and the Earth’s monthly sway with the Moon. The 508 billion miles is the length of the resulting curve, measured in steps of fifteen minutes. Nearly all of it is the Sun’s run; the orbit adds under a billion miles, the spin about 130,000 and the Moon about 2,000.</p>
+  <p>Everything is drawn at true proportions. To show the smaller loops, the camera looks almost straight along the path and draws it without perspective, as if through an endlessly long telephoto lens, so the loops sit side by side instead of shrinking into the distance. The scene shows the Earth and Sun as they were at noon on December 16, 2026, and the point on Earth is the middle of the United States, at 39.8° north.</p>
+  <p>Figures: NASA for Earth’s orbit and spin and for the Moon; the Planck satellite for the Sun’s motion against the cosmic background, about 830,000 mph. Music from the card.</p>
   <button class="close" id="closeB">Back to the path</button>
 </div></div>
 <script>
@@ -135,7 +135,7 @@ function buildWindows(){
   TT=out;
 }
 const winAt=s=>{const n=TT.length-1,x=clamp(s,0,1)*n,i=Math.min(n-1,Math.floor(x));return Math.exp(lerp(TT[i],TT[i+1],x-i))};
-function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2.5,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);buildWindows()}
+function size(){const r=cv.getBoundingClientRect();if(r.width<20||r.height<20){requestAnimationFrame(size);return}if(Math.abs(r.width-W)<0.5&&Math.abs(r.height-H)<0.5&&TT)return;DPR=Math.min(2.5,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);buildWindows()}
 
 /* ---- drawing ---- */
 function label(txt,x,y,col,a,size,align){if(a<0.01||!isFinite(x)||!isFinite(y))return;g.font='700 '+size+'px '+FT;g.textAlign=align||'left';g.textBaseline='middle';try{g.letterSpacing=(0.12*size)+'px'}catch(e){}
@@ -220,8 +220,8 @@ function words(){const i=stageOf(sv);document.querySelectorAll('#ticks button').
 /* the tour: a slow, smooth zoom from seventy years to you, resting at each stop; touching the slider takes over */
 const TOUR=[[0,0,6],[0.3,9,9],[0.52,6,6],[0.68,6,8],[1,6,12]];let tour=null;
 function tourAt(el){let t=0,from=0;for(const k of TOUR){if(el<t+k[1]){const u=(el-t)/k[1];return lerp(from,k[0],u*u*(3-2*u))}t+=k[1];if(el<t+k[2])return k[0];t+=k[2];from=k[0]}return 1}
-function startTour(){tour=performance.now();goal=null;$('tourB').textContent='Pause the tour'}
-function stopTour(){tour=null;$('tourB').textContent='Play the tour'}
+function startTour(){tour=performance.now();goal=null;$('tourB').textContent='Pause tour'}
+function stopTour(){tour=null;$('tourB').textContent='Replay tour'}
 $('tourB').addEventListener('click',()=>{if(tour)stopTour();else{if(sv>0.98)sv=0;startTour();tour-=1000*tourTime(sv)}});
 function tourTime(s){let t=0,from=0;for(const k of TOUR){if(s<=k[0]+1e-6){return t+(s>from?(s-from)/((k[0]-from)||1)*k[1]:0)}t+=k[1]+k[2];from=k[0]}return t}
 let goal=null,target=0;
@@ -399,9 +399,9 @@ function frame(now){const dt=Math.min(0.1,(now-last)/1000);last=now;
   words();
   const i=stageOf(sv);if(opened&&playing!==i&&now-since>900){playing=i;Music.enter(SECT[i])}
   Music.frame();
-  try{draw((now-t0)/1000)}catch(e){}
+  if(TT)try{draw((now-t0)/1000)}catch(e){}
   requestAnimationFrame(frame)}
-window.addEventListener('resize',size);size();words();requestAnimationFrame(frame);
+window.addEventListener('resize',size);try{new ResizeObserver(size).observe(cv)}catch(e){}size();words();requestAnimationFrame(frame);
 window.__path={zoom:v=>{stopTour();sv=target=v;goal=null},open:()=>{const I=$('intro');I.style.display='none';opened=performance.now()}};
 })();
 </script>
