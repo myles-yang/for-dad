@@ -136,7 +136,7 @@ html{touch-action:manipulation}
     <h2 class="hero">67,000 mph</h2>
     <p class="body">That has been your average speed around the Sun since 1956, about 30 times the record set by the <span class="nb">SR-71</span> Blackbird.</p>
     <div class="stage"></div>
-    <p class="live">Since you opened this card<br><b id="trip">0</b> miles</p>
+    <p class="live">Around the Sun since<br>you opened this card<br><b id="trip">0</b> miles</p>
   </section>
 
   <style>
@@ -258,6 +258,7 @@ html{touch-action:manipulation}
 .src{font:400 1.2rem/1.55 var(--type);opacity:.7}
 .again{display:none;align-self:center;font:700 1.35rem/1 var(--type);letter-spacing:.18em;text-transform:uppercase;padding:1.8rem 2.4rem;border:1px solid rgba(29,27,24,.6);border-radius:.2rem;margin-top:2.2rem}
 .js .again{display:block}
+.pathlink{display:block;align-self:center;font:700 1.25rem/1.4 var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(29,27,24,.55);padding:.3rem 0;margin-top:2.8rem;text-align:center}
 .jsonly{display:none}
 .js .jsonly{display:block}
 </style>
@@ -278,12 +279,14 @@ html{touch-action:manipulation}
       <dt>Miles around Earth's axis</dt><dd>about half a billion</dd>
       <dt>Miles around the Sun</dt><dd>about 41 billion</dd>
       <dt>Miles through the galaxy</dt><dd>roughly 300 billion</dd>
+      <dt>Miles, all motions combined</dt><dd>about 508 billion</dd>
       <dt>Your age on Mars</dt><dd>37</dd>
       <dt>Light from day one</dt><dd>70 light-years out</dd>
       <dt>The Moon, since 1956</dt><dd>9 feet farther off</dd>
-      <dt class="jsonly">Since you opened this card</dt><dd class="jsonly"><span id="tripLog">0</span> miles</dd>
+      <dt class="jsonly">Around the Sun since you opened this card</dt><dd class="jsonly"><span id="tripLog">0</span> miles</dd>
     </dl>
-    <p class="src" id="src">Figures: NASA gives Earth's orbit as about 584 million miles a year at about 67,000 mph, the solar system's speed around the galaxy as about 515,000 mph, Voyager&nbsp;1's distance as 16.1 billion miles, and the Moon's retreat as 1.5 inches a year. Earth's spin carries the ground at about 1,040 mph at the equator, and less farther north. Each distance and speed is measured against one thing, Earth's axis, the Sun or the galaxy's center, so they are not added together. The <span class="nb">SR-71's</span> record is 2,193 mph. Planet years use NASA's orbital periods, and each planet is drawn where it was around the Sun on the day you were born and where it is on your 70th birthday. Star distances are rounded, and the drawings are not to scale. Earth imagery: NASA Blue Marble and Black Marble.</p>
+    <p class="src" id="src">Figures: NASA gives Earth's orbit as about 584 million miles a year at about 67,000 mph, the solar system's speed around the galaxy as about 515,000 mph, Voyager&nbsp;1's distance as 16.1 billion miles, and the Moon's retreat as 1.5 inches a year. Earth's spin carries the ground at about 1,040 mph at the equator, and less farther north. Each distance and speed is measured against one thing, Earth's axis, the Sun or the galaxy's center, so they are not simply added together; combined into one path and measured against the cosmic background, the glow left over from the Big Bang, they come to about 508 billion miles. The <span class="nb">SR-71's</span> record is 2,193 mph. Planet years use NASA's orbital periods, and each planet is drawn where it was around the Sun on the day you were born and where it is on your 70th birthday. Star distances are rounded, and the drawings are not to scale. Earth imagery: NASA Blue Marble and Black Marble.</p>
+    <a class="pathlink" id="pathLink" href="https://myles-yang.github.io/for-dad/path/">See it all as one path →</a>
     <button class="again" id="again">Play it again</button>
   </div>
 </section>
@@ -1607,7 +1610,7 @@ function words(){
   /* the dial glides to its place first (it has settled by 1.25 s); the words come in after it, so it never crosses them */
   if(nv){const r=d=>io(tau,d,d+0.9);setO(E.fig70,r(1.1));setO(E.title,r(1.25));
     const sn=r(1.65);setO(E.snap,sn);E.snap.style.transform='rotate(-1.3deg) translateY('+((1-sn)*1.6).toFixed(2)+'rem) scale('+(1.05-0.05*sn).toFixed(3)+')';
-    setO(letterP[0],r(2.25));setO(letterP[1],r(2.65));setO(letterP[2],r(3.15));setO(E.log,r(3.6));setO(E.src,r(3.9));setO(E.again,r(4.2));
+    setO(letterP[0],r(2.25));setO(letterP[1],r(2.65));setO(letterP[2],r(3.15));setO(E.log,r(3.6));setO(E.src,r(3.9));try{setO($('pathLink'),r(4.05))}catch(e){}setO(E.again,r(4.2));
     setT(E.tripLog,Math.round(elapsed()*MI_PER_S).toLocaleString('en-US'))}
 }
 
