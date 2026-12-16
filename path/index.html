@@ -65,13 +65,14 @@ body{color:var(--star);font-family:var(--serif);height:100%;overflow:hidden;over
 <div class="layer" id="intro">
   <p class="kick">For Dad · 1956 to 2026</p>
   <h1>Your path through the universe</h1>
-  <p>Everything that has moved you in seventy years, the spin, the orbit, the Moon, the Sun and the galaxy, added into the one path you have actually taken.</p>
+  <p>Everything that has moved you in seventy years, the spin, the orbit, the Moon, the Sun and the galaxy, added into one path, measured against the faint glow the Big Bang left behind.</p>
   <button class="go" id="goB">Tap to begin</button>
   <p class="small">Best with sound</p>
 </div>
 <div class="layer" id="about"><div class="in">
   <h3>About the numbers</h3>
   <p>The path is measured against the cosmic background, the faint glow left over from the Big Bang. It fills all of space evenly, so it is the closest thing physics has to a fixed backdrop. It is still a choice: measured against the Sun, the same seventy years come to about 41 billion miles, and against the galaxy’s center a little over 300 billion, as in the card.</p>
+  <p>Is any of this motion real? Speed always means speed relative to something. There is no universal state of rest, and measured from where you sit, you have not moved at all. The cosmic background is singled out not by the laws of physics but by what fills the universe: it is the one viewpoint from which that glow looks the same in every direction. Our motion against it is measurable, though: the glow is about a tenth of a percent warmer ahead of us than behind.</p>
   <p>Every motion is added as a position in three dimensions, in its real direction: the Sun’s run toward Leo, the orbit, tilted about 11 degrees to that run, the Earth’s axis, tilted 23.4 degrees, and the Earth’s monthly sway with the Moon. The 508 billion miles is the length of the resulting curve, measured in steps of fifteen minutes. Nearly all of it is the Sun’s run; the orbit adds under a billion, the spin about 130,000 miles and the Moon about 2,000. Relativity changes it by less than one part in a million.</p>
   <p>Everything is drawn at true proportions; nothing is stretched. To show the smaller loops, the camera looks almost straight along the path and draws it without perspective, as if through an endlessly long telephoto lens, so the loops sit side by side instead of shrinking into the distance. The scene is frozen at noon on December 16, 2026, with the Earth and Sun where they were then. The point on Earth is the middle of the United States, at 39.8° north. Music from the card.</p>
   <p>Figures: NASA for Earth’s spin and orbit and the Moon; the Planck satellite for the Sun’s motion against the cosmic background (about 830,000 mph). The point on Earth is the middle of the United States, at 39.8° north.</p>
@@ -204,7 +205,7 @@ function draw(t){
 }
 
 /* ---- words, stops, tour ---- */
-const STAGES=[[0,'Seventy years','One path','Everything that moved you since 1956, added together: one path about 508 billion miles long, very nearly straight, heading roughly toward Leo.'],
+const STAGES=[[0,'Seventy years','One path','Everything that moved you since 1956, added together and measured against the cosmic background: one path, about 508 billion miles, very nearly straight.'],
  [0.3,'A year','A loop a year','Zoomed in on you, the line is a long coil: once a year the orbit swings you around the Sun’s track, a loop 186 million miles across.'],
  [0.52,'Weeks','The orbit’s curve','Closer in, you are riding a stretch of this year’s loop, the orbit bending your course a little more every hour.'],
  [0.68,'A day','A loop a day','Closer still, the gold curl is the spin carrying you around the Earth’s axis once a day, about 6,000 miles across at the middle of the United States.'],
