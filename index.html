@@ -166,6 +166,12 @@ html{touch-action:manipulation}
     <div class="scrub" id="scrub"><input type="range" id="year" min="0" max="70" step="0.01" value="70" aria-label="Year, from 1956 to 2026"><div class="lab">Slide to revisit any year</div></div>
   </section>
 
+  <section class="ch" id="ch-spin">
+    <h2 class="hero">Half a billion miles</h2>
+    <p class="body">That much without leaving home, just from the Earth turning. Each day it carried you once around its axis, at about 950&nbsp;mph in Taiwan and about 800 in the United States. The nearer the equator, the faster the ride.</p>
+    <div class="stage"></div>
+  </section>
+
   <section class="ch" id="ch-miles">
     <h2 class="hero">41 billion miles</h2>
     <p class="body">Seventy laps of 584 million miles each. Laid end to end, they would reach two and a half times as far as Voyager&nbsp;1, the most distant thing humans have ever launched.</p>
@@ -223,7 +229,7 @@ html{touch-action:manipulation}
 #back{width:5.6rem;width:calc(5.6rem*var(--f));border:.14rem solid rgba(243,238,223,.42);font:400 2.2rem/1 var(--type);font-size:calc(2.2rem*var(--f));display:none;margin-right:1.2rem}
 </style>
 <div id="ctl">
-  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="row"><button id="back" aria-label="Back">&#8249;</button><button id="next">Continue</button></div>
 </div>
 
@@ -277,7 +283,7 @@ html{touch-action:manipulation}
       <dt>The Moon, since 1956</dt><dd>9 feet farther off</dd>
       <dt class="jsonly">Since you opened this card</dt><dd class="jsonly"><span id="tripLog">0</span> miles</dd>
     </dl>
-    <p class="src" id="src">Figures: NASA gives Earth's orbit as about 584 million miles a year at about 67,000 mph, the solar system's speed around the galaxy as about 515,000 mph, Voyager&nbsp;1's distance as 16.1 billion miles, and the Moon's retreat as 1.5 inches a year. Earth's spin carries the ground at about 1,000 mph at the equator, and less farther north. The <span class="nb">SR-71's</span> record is 2,193 mph. Planet years use NASA's orbital periods, and each planet is drawn where it was around the Sun on the day you were born and where it is on your 70th birthday. Star distances are rounded, and the drawings are not to scale. Earth imagery: NASA Blue Marble and Black Marble.</p>
+    <p class="src" id="src">Figures: NASA gives Earth's orbit as about 584 million miles a year at about 67,000 mph, the solar system's speed around the galaxy as about 515,000 mph, Voyager&nbsp;1's distance as 16.1 billion miles, and the Moon's retreat as 1.5 inches a year. Earth's spin carries the ground at about 1,040 mph at the equator, and less farther north. The <span class="nb">SR-71's</span> record is 2,193 mph. Planet years use NASA's orbital periods, and each planet is drawn where it was around the Sun on the day you were born and where it is on your 70th birthday. Star distances are rounded, and the drawings are not to scale. Earth imagery: NASA Blue Marble and Black Marble.</p>
     <button class="again" id="again">Play it again</button>
   </div>
 </section>
@@ -390,6 +396,7 @@ const CH=[
  {id:'speed',el:'ch-speed',intro:2.8,ready:3.6,show:[['.hero',1.4],['.body',2.1],['.live',3.0]]},
  {id:'count',el:'ch-count',intro:2.4,ready:2.4+COUNT.D+1.6,show:[['.when',1.0],['#tally',1.5],['.scrub',2.4+COUNT.D+1.0]]},
  {id:'planets',el:'ch-planets',intro:2.6,ready:10.4,show:[['.hero',1.0],['.body',1.7],['.legend',2.0]]},
+ {id:'spin',el:'ch-spin',intro:2.6,ready:4.4,show:[['.hero',1.0],['.body',1.7]]},
  {id:'miles',el:'ch-miles',intro:2.8,ready:4.8,show:[['.hero',0.9],['.body',1.6]]},
  {id:'sun',el:'ch-sun',intro:4.2,ready:5.0,show:[['.hero',2.5],['.body',3.2]]},
  {id:'light',el:'ch-light',intro:3.0,ready:10.2,show:[['.hero',1.5],['.body',2.2]]},
@@ -832,7 +839,7 @@ function base(){
   return{az:0,el:0.5,lD:Math.log(11),lp:Math.log(Math.min(W,H)*0.3),cx:W/2,cy:H/2,tx:0,ty:0,tz:0,
    m:1,bg:1,aSt:1,fs:1,aHel:1,aRing:1,aDial:0,count:0,rate:IDLE,eR:RE,sunR:0.135,sunMin:30,aEarth:1,aMoon:0,aSpd:0,unroll:0,aPlan:0,g:0,
    aMap:0,lmk:Math.log(Math.min(W,H)*0.4/70),lmz:2,shell:0,aGal:0,lgr:Math.log(Math.min(W,H)*0.45),lgz:3.4,gAnch:1,gTilt:0.9,gSpin:0.5,
-   hole:DIAG*1.2,aHole:0,hx:W/2,hy:H/2,dim:0,aTun:0,warpV:0,exit:0,aBloom:0,grain:0,aLab:0,suck:0};
+   hole:DIAG*1.2,aHole:0,hx:W/2,hy:H/2,dim:0,aTun:0,warpV:0,exit:0,aBloom:0,grain:0,aLab:0,aSpin:0,suck:0};
 }
 function earthXZ(l){const th=TH0+TAU*frac(l);return[Math.cos(th),-Math.sin(th),th]}
 function overhead(T,S,t,fit,elMin){
@@ -843,7 +850,7 @@ function overhead(T,S,t,fit,elMin){
    the right side of the world is facing us: a longitude under the camera is its turn-free value less the turn. The card opens
    from higher up, over the North Pacific, where the whole of his route is in sight; it comes home to the Americas */
 let ROT=2.0,MOONA=2.2;
-const SPIN=0.05,EL_E=0.2,EL_O=0.5,AZ_O=-0.45,LON_O=-157,earthAz0=()=>earthXZ(elam)[2]-PI/2+0.55;
+const SPIN=0.05,EL_S=0.72,EL_E=0.2,EL_O=0.5,AZ_O=-0.45,LON_O=-157,earthAz0=()=>earthXZ(elam)[2]-PI/2+0.55;
 function faceTurn(az,el,lon){const ce=Math.cos(el);return Math.atan2(-ce*Math.cos(az),Math.cos(TILT)*ce*Math.sin(az)-Math.sin(TILT)*Math.sin(el))-lon}
 function poseEarth(T,S,t,el){
   const e=earthXZ(elam);T.tx=e[0];T.tz=e[1];T.az=earthAz0()+(el?AZ_O:0)+0.012*t;T.el=el||EL_E;T.lD=Math.log(0.62);
@@ -877,6 +884,10 @@ function pose(i,t){
   if(id==='planets'){
     const el=0.82,R=PR[7]+0.25,k=Math.max(8,Math.min(S.w/2/R,S.h/2/(R*Math.sin(el)+0.3)));
     T.az=-0.2+0.1*Math.sin(t*0.07);T.el=el;T.lp=Math.log(k);T.cx=S.cx;T.cy=S.cy;T.count=70;T.aRing=0;T.aEarth=0;T.aPlan=1;T.sunR=0.1;return T;
+  }
+  if(id==='spin'){
+    /* the Earth again, seen from higher up, so its circles of latitude open out */
+    poseEarth(T,S,t,EL_S);T.lp=Math.log(Math.max(20,Math.min(S.w*0.36,S.h*0.4))/RE);T.aLab=0;T.aMoon=0;T.aSpin=1;return T;
   }
   if(id==='miles'){
     /* pull back until seventy laps, laid straight, fit across the stage: about one pixel per Earth-Sun distance */
@@ -1039,6 +1050,7 @@ function helio(){
       globe(c,e,ex,ey,re,lit*aE,sx,sy);
       /* his route lies on the globe, under a Moon that is passing in front; it leaves quickly once the first screen is left */
       if(routeLive&&P.aLab>0.36&&re>24)ROUTE.draw(ex,ey,re,lit*aE*ss(0.35,1,P.aLab),routeT,ST.earth);
+      if(P.aSpin>0.3&&re>24)ROUTE.spin(ex,ey,re,lit*aE*ss(0.3,1,P.aSpin),ci===IX.spin?tau:9,ST.spin);
       if(mok&&mz<=ez)moon(true);
       /* a ring where something happened */
       if(ci===IX.count&&lastStop>0){const p=(clock-mileFlash)/0.9;if(p>0&&p<1){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=GOLD;ctx.lineWidth=1.6*uu;ctx.globalAlpha=lit*(1-p)*0.9;circle(ex,ey,(0.8+3.4*ease(p))*U);ctx.stroke();ctx.globalCompositeOperation='source-over'}}
@@ -1075,15 +1087,18 @@ const ROUTE=(function(){
     return tall;
   }
   const headAt=t=>t<T2a?0:t<T2?NA*ease((t-T2a)/(T2-T2a)):t<T3a?NA:NA+NB*ease((t-T3a)/(T3-T3a));
+  /* where to draw: the main picture, or the layer above the globe when the graphics chip draws the globe */
+  let ga=1;
+  function surface(S,a){
+    ga=a;if(!glUsed)return ctx;
+    if(!g2)return null;
+    const h=fit(S);g2.setTransform(RES,0,0,RES,0,-top*RES);g2.clearRect(0,top,W,h);ga=a*veil();
+    if(!shown){shown=true;el.style.display='block'}used=true;
+    return ga<0.004?null:g2;
+  }
   function draw(ex,ey,re,a,rt,S){
     if(a<0.004||rt<T1||!GMok||!S)return;
-    let g=ctx;
-    if(glUsed){
-      if(!g2)return;
-      const h=fit(S);g=g2;g.setTransform(RES,0,0,RES,0,-top*RES);g.clearRect(0,top,W,h);a*=veil();
-      if(!shown){shown=true;el.style.display='block'}used=true;
-      if(a<0.004)return;
-    }
+    const g=surface(S,a);if(!g)return;a=ga;
     const M=GM;
     for(let i=0,j=0;i<N;i++,j+=3){const bx=B[j],by=B[j+1],bz=B[j+2];X[i]=ex+re*(M[0]*bx+M[3]*by+M[6]*bz);Y[i]=ey-re*(M[1]*bx+M[4]*by+M[7]*bz);Z[i]=M[2]*bx+M[5]*by+M[8]*bz}
     const at=q=>{const i=Math.min(N-2,Math.floor(q)),f=q-i;return[X[i]+(X[i+1]-X[i])*f,Y[i]+(Y[i+1]-Y[i])*f,Z[i]+(Z[i+1]-Z[i])*f]};
@@ -1135,7 +1150,58 @@ const ROUTE=(function(){
     if(sp)g.letterSpacing='0px';
     g.restore();
   }
-  return{begin:begin,end:end,draw:draw};
+    /* Earth's turning: three circles of latitude, the speed the ground moves along each, and his two places riding theirs */
+  const RING=[[0,null,'EQUATOR','1,040 MPH',1.2],[23.7,121.0,'TAIWAN','950 MPH',1.9],[39.8,-98.6,'UNITED STATES','800 MPH',2.6]],RN=145;
+  const RX=new Float32Array(RN),RY=new Float32Array(RN),RZ=new Float32Array(RN);
+  function spin(ex,ey,re,a,t,S){
+    if(a<0.004||!GMok||!S)return;
+    const g=surface(S,a);if(!g)return;a=ga;
+    const M=GM,fs=1.18*U*LF,sp='letterSpacing'in g;
+    const pr=(la,lo,o)=>{const c=Math.cos(la*RAD),bx=c*Math.cos(lo*RAD),by=c*Math.sin(lo*RAD),bz=Math.sin(la*RAD);
+      o[0]=ex+re*(M[0]*bx+M[3]*by+M[6]*bz);o[1]=ey-re*(M[1]*bx+M[4]*by+M[7]*bz);o[2]=M[2]*bx+M[5]*by+M[8]*bz;return o};
+    const q=[0,0,0];
+    g.save();g.lineCap='round';g.lineJoin='round';g.textBaseline='middle';g.textAlign='center';
+    for(const R of RING){
+      const ra=a*io(t,R[4],R[4]+0.6);if(ra<0.01)continue;
+      const gold=R[1]!==null;let best=-1,bi=0;
+      for(let i=0;i<RN;i++){pr(R[0],-180+360*i/(RN-1),q);RX[i]=q[0];RY[i]=q[1];RZ[i]=q[2];if(q[2]>best){best=q[2];bi=i}}
+      /* the circle, front half only, fading toward the edge of the globe */
+      for(let lv=0;lv<4;lv++){
+        const z0=[0.06,0.13,0.21,0.3][lv],z1=lv<3?[0.13,0.21,0.3][lv]:9,f=[0.2,0.45,0.72,1][lv];
+        for(let pass=0;pass<2;pass++){
+          g.beginPath();let pen=false,any=false;
+          for(let i=0;i<RN-1;i++){const z=Math.min(RZ[i],RZ[i+1]);if(z<z0||z>=z1){pen=false;continue}if(!pen){g.moveTo(RX[i],RY[i]);pen=true;any=true}g.lineTo(RX[i+1],RY[i+1])}
+          if(!any)break;
+          if(pass===0){g.strokeStyle='#060914';g.globalAlpha=ra*f*0.45;g.lineWidth=0.5*U}
+          else{g.strokeStyle=gold?'#FFE3A3':STARC;g.globalAlpha=ra*f*(gold?0.9:0.6);g.lineWidth=Math.max(1.2,0.17*U)}
+          g.stroke();
+        }
+      }
+      /* his place on that circle, with the stretch of circle it has just ridden through */
+      if(gold){
+        for(let k=0;k<24;k++){
+          const l0=R[1]-75+75*k/24,l1=l0+75/24;pr(R[0],l0,q);const x0=q[0],y0=q[1],z0=q[2];pr(R[0],l1,q);
+          const z=Math.min(z0,q[2]);if(z<0.06)continue;
+          g.globalAlpha=ra*ss(0.06,0.3,z)*(k/24)*0.85;g.strokeStyle=GOLD;g.lineWidth=0.5*U;g.beginPath();g.moveTo(x0,y0);g.lineTo(q[0],q[1]);g.stroke();
+        }
+        pr(R[0],R[1],q);const v=ra*ss(0.06,0.3,q[2]);
+        if(v>0.01){g.globalAlpha=v*0.6;g.fillStyle='#060914';g.beginPath();g.arc(q[0],q[1],0.46*U,0,TAU);g.fill();
+          g.globalAlpha=v;g.fillStyle=GOLD;g.beginPath();g.arc(q[0],q[1],0.32*U,0,TAU);g.fill();
+          g.fillStyle='#FFF6DC';g.beginPath();g.arc(q[0],q[1],0.13*U,0,TAU);g.fill()}
+      }
+      /* its name and speed, under the nearest point of the circle */
+      const la=ra*io(t,R[4]+0.3,R[4]+0.9);if(la<0.01||best<0.1)continue;
+      const lx=clamp(RX[bi],0.7*U+6*fs,W-0.7*U-6*fs),ly=RY[bi]+1.2*U;
+      g.font='700 '+fs.toFixed(2)+'px '+FT;if(sp)g.letterSpacing=(0.12*fs).toFixed(2)+'px';
+      const tx=R[2]+'  ',w1=g.measureText(tx).width;g.font=fs.toFixed(2)+'px '+FT;const w2=g.measureText(R[3]).width,x0=lx-(w1+w2)/2;
+      g.globalAlpha=la;g.lineWidth=0.46*U;g.strokeStyle='rgba(7,9,20,0.92)';g.textAlign='left';
+      g.font='700 '+fs.toFixed(2)+'px '+FT;g.strokeText(tx,x0,ly);g.fillStyle=STARC;g.fillText(tx,x0,ly);
+      g.font=fs.toFixed(2)+'px '+FT;g.strokeText(R[3],x0+w1,ly);g.fillStyle=GOLD;g.fillText(R[3],x0+w1,ly);
+    }
+    if(sp)g.letterSpacing='0px';
+    g.restore();
+  }
+  return{begin:begin,end:end,draw:draw,spin:spin};
 })();
 
 /* the direction of the Sun from the Earth, in the camera's frame: x right, y up, z toward the viewer */
@@ -1466,7 +1532,7 @@ function update(dt){
     else elam=lamBase+COUNT.at(ti)+Math.max(0,ti-COUNT.D)*IDLE;
     if(!landed&&ti>=COUNT.D){landed=true;countDone=true;mileFlash=clock}
   }else if(P)elam+=dt*P.rate;
-  ROT+=SPIN*dt;MOONA+=0.2*dt;
+  ROT+=SPIN*(1+4.2*(P?P.aSpin:0))*dt;MOONA+=0.2*dt;
   if(c.id==='plunge'||(c.id==='home'&&tau<3.2)){ROT=c.id==='home'?faceTurn(earthAz0(),EL_E,-82*RAD):faceTurn(earthAz0()+AZ_O,EL_O,LON_O*RAD);MOONA=2.2}
   if(ci===IX.earth)routeT=tau-tau0;
   if(!drag.on){drag.az+=drag.vaz*dt;drag.el+=drag.vel*dt;const d=Math.exp(-dt*2.6);drag.vaz*=d;drag.vel*=d}
@@ -1610,6 +1676,7 @@ const Music=(function(){
     /* the count is through-composed: one bar per stop, a chime on each downbeat, and the twelfth bar is home */
     count:{bars:['Bm','G','D','A','Bm','G','DF','A','G','Asus','A','D'],pat:[0,1,2,3,4,3,2,1],lv:3,chime:1,land:88,next:'hold'},
     hold:{bars:['D','AC','Bm','G'],pat:[0,2,1,2,3,2,4,2],lv:2},
+    spin:{bars:['Bm7','Gmaj7','Em7','Asus'],pat:[0,2,1,3,0,2,1,3],lv:1},
     miles:{bars:['G','D','Em7','Asus'],pat:[0,2,1,2,3,2,1,2],lv:2},
     planets:{bars:['Em7','A7','Dmaj7','Bm7'],pat:[0,-1,2,-1,1,-1,3,-1],lv:1},
     sun:{bars:['G','A','Bm','DF'],pat:[0,1,2,3,4,3,2,1],lv:2},
